@@ -7,11 +7,13 @@ const generateToken = (res, userId) => {
     expiresIn: '7d',
   });
 
-  // Set cookie with security options
+  // Set cookie with cross-origin support
+  // sameSite:'none' + secure:true allows cookies to be sent from a different
+  // origin (e.g. localhost or Vercel frontend → Render backend on HTTPS)
   res.cookie('token', token, {
-    httpOnly: true,       // Prevents client-side JS from reading the cookie
-    secure: process.env.NODE_ENV === 'production', // Use HTTPS in production
-    sameSite: 'strict',
+    httpOnly: true,   // Prevents client-side JS from reading the cookie
+    secure: true,     // Required for sameSite:'none'; Render always serves HTTPS
+    sameSite: 'none', // Allows cross-origin cookie sending
     maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days in milliseconds
   });
 };
@@ -82,7 +84,9 @@ const loginUser = async (req, res) => {
 const logoutUser = (req, res) => {
   res.cookie('token', '', {
     httpOnly: true,
-    expires: new Date(0), // Expire the cookie immediately
+    secure: true,
+    sameSite: 'none',
+    expires: new Date(0), // Expire immediately
   });
   res.json({ message: 'Logged out successfully' });
 };
