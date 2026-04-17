@@ -84,10 +84,10 @@ const Orders = () => {
               {order.orderItems.slice(0, 3).map((item, idx) => (
                 <div key={idx} className="order-item-brief">
                   <img
-                    src={item.imageUrl || 'https://via.placeholder.com/48'}
+                    src={item.imageUrl || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect width='48' height='48' fill='%23f1f5f9'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%2394a3b8' font-size='22'%3E%F0%9F%93%A6%3C/text%3E%3C/svg%3E"}
                     alt={item.name}
                     className="order-item-thumb"
-                    onError={(e) => { e.target.src = 'https://via.placeholder.com/48'; }}
+                    onError={(e) => { e.target.onerror = null; e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect width='48' height='48' fill='%23f1f5f9'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%2394a3b8' font-size='22'%3E%F0%9F%93%A6%3C/text%3E%3C/svg%3E"; }}
                   />
                   <div className="order-item-brief-info">
                     <p className="order-item-brief-name">{item.name}</p>

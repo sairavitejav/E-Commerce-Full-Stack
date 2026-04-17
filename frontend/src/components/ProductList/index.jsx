@@ -140,7 +140,7 @@ const ProductList = ({ user }) => {
                     src={product.imageUrl}
                     alt={product.name}
                     className="product-img"
-                    onError={(e) => { e.target.src = 'https://via.placeholder.com/300x200?text=No+Image'; }}
+                    onError={(e) => { e.target.onerror = null; e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect width='300' height='200' fill='%23f1f5f9'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2394a3b8' font-size='40'%3E%F0%9F%93%A6%3C/text%3E%3C/svg%3E"; }}
                   />
                   {product.stock === 0 && (
                     <span className="out-of-stock-badge">Out of Stock</span>

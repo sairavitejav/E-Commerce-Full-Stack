@@ -38,18 +38,17 @@ function App() {
   const [authLoading, setAuthLoading] = useState(true);
 
   // Check if user is already logged in (via cookie) when app loads
+  // Uses /api/auth/check which always returns 200 (user or null) — no 401 noise
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const res = await fetch(`${API_URL}/api/auth/profile`, {
-          credentials: 'include', // Send cookies with the request
+        const res = await fetch(`${API_URL}/api/auth/check`, {
+          credentials: 'include',
         });
-        if (res.ok) {
-          const data = await res.json();
-          setUser(data);
-        }
-      } catch (error) {
-        console.error('Auth check failed:', error);
+        const data = await res.json();
+        if (data.user) setUser(data.user);
+      } catch {
+        // Network error — just stay logged out, no console spam
       } finally {
         setAuthLoading(false);
       }

@@ -1,6 +1,22 @@
 const User = require('../models/User');
 const jwt = require('jsonwebtoken');
 
+// ─── silently check auth (always 200) ──────────────────────────────────────
+// @desc    Check if a cookie token exists and is valid — never 401
+// @route   GET /api/auth/check
+// @access  Public
+const checkAuth = async (req, res) => {
+  const token = req.cookies.token;
+  if (!token) return res.json({ user: null });
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const user = await User.findById(decoded.id).select('-password');
+    return res.json({ user: user || null });
+  } catch {
+    return res.json({ user: null });
+  }
+};
+
 // Helper to generate JWT and set it as an HttpOnly cookie
 const generateToken = (res, userId) => {
   const token = jwt.sign({ id: userId }, process.env.JWT_SECRET, {
@@ -107,4 +123,4 @@ const getUserProfile = async (req, res) => {
   }
 };
 
-module.exports = { registerUser, loginUser, logoutUser, getUserProfile };
+module.exports = { checkAuth, registerUser, loginUser, logoutUser, getUserProfile };

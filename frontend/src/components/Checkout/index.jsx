@@ -204,7 +204,7 @@ const Checkout = ({ user }) => {
                     src={item.imageUrl}
                     alt={item.name}
                     className="checkout-item-img"
-                    onError={(e) => { e.target.src = 'https://via.placeholder.com/60x60'; }}
+                    onError={(e) => { e.target.onerror = null; e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect width='60' height='60' fill='%23f1f5f9'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%2394a3b8' font-size='26'%3E%F0%9F%93%A6%3C/text%3E%3C/svg%3E"; }}
                   />
                   <div className="checkout-item-info">
                     <p className="checkout-item-name">{item.name}</p>
