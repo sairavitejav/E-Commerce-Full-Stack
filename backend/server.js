@@ -17,12 +17,13 @@ app.use(express.json()); // Parse JSON request body
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser()); // Parse cookies
 
-// Allowed origins for CORS — local dev + any deployed frontend
+// Allowed origins for CORS — local dev + deployed frontends
 const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:5174',
-  process.env.FRONTEND_URL,
-].filter(Boolean); // Remove undefined entries
+  'https://e-commerce-full-stack-orpin.vercel.app', // Vercel production
+  process.env.FRONTEND_URL,  // Any extra domain via env var (e.g. custom domain)
+].filter(Boolean);
 
 // CORS configuration - allows credentials (cookies) to be sent cross-origin
 app.use(
